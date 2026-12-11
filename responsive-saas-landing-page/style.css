@@ -1,0 +1,769 @@
+/* =========================
+   1. DESIGN SYSTEM
+========================= */
+
+:root {
+
+    /* Colours */
+
+    --primary: #7055f7;
+    --primary-dark: #5639df;
+
+    --background: #0d0b18;
+    --surface: #171426;
+    --surface-light: #211c35;
+
+    --text-primary: #ffffff;
+    --text-secondary: #aaa5bd;
+
+    --accent: #a78bfa;
+
+    /* Typography */
+
+    --font-family: Arial, sans-serif;
+
+    --text-small: 0.875rem;
+    --text-normal: 1rem;
+    --text-large: 1.25rem;
+
+    --heading-small: 1.5rem;
+    --heading-medium: 2.5rem;
+    --heading-large: 3.8rem;
+
+    /* Spacing */
+
+    --space-small: 1rem;
+    --space-medium: 2rem;
+    --space-large: 4rem;
+
+    /* Effects */
+
+    --radius: 14px;
+
+    --transition: 0.3s ease;
+
+}
+
+
+/* =========================
+   2. RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    background: var(--background);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+
+/* =========================
+   3. NAVBAR
+========================= */
+
+.header {
+    background: var(--background);
+    border-bottom: 1px solid #29243b;
+}
+
+.navbar {
+    min-height: 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--text-secondary);
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.nav-button {
+    background: var(--primary);
+    padding: 12px 22px;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.nav-button:hover {
+    background: var(--primary-dark);
+}
+
+
+/* =========================
+   4. HERO SECTION
+========================= */
+
+.hero {
+    padding: 100px 0;
+
+    background:
+    radial-gradient(
+        circle at 80% 30%,
+        #33246a 0%,
+        transparent 40%
+    );
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.hero-tag {
+    display: inline-block;
+    background: var(--surface-light);
+    color: var(--accent);
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: var(--text-small);
+    margin-bottom: 25px;
+}
+
+.hero-text h1 {
+    font-size: var(--heading-large);
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.hero-text h1 span {
+    color: var(--primary);
+}
+
+.hero-text p {
+    color: var(--text-secondary);
+    max-width: 500px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 14px 22px;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.primary-btn {
+    background: var(--primary);
+}
+
+.primary-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+}
+
+.secondary-btn {
+    border: 1px solid #514b68;
+}
+
+.secondary-btn:hover {
+    background: var(--surface-light);
+}
+
+.hero-note {
+    color: var(--text-secondary);
+    margin-top: 20px;
+    font-size: var(--text-small);
+}
+
+
+/* =========================
+   5. DASHBOARD CARD
+========================= */
+
+.hero-card {
+    background: linear-gradient(
+        145deg,
+        #241d40,
+        #151222
+    );
+
+    padding: 25px;
+    border: 1px solid #40335f;
+    border-radius: 20px;
+
+    box-shadow: 0 20px 60px #00000040;
+}
+
+.dashboard {
+    background: var(--surface);
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.dashboard-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.dashboard-top span {
+    color: #4ade80;
+}
+
+.dashboard-stat {
+    background: var(--surface-light);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.dashboard-stat p,
+.dashboard-stat small {
+    color: var(--text-secondary);
+}
+
+.dashboard-stat h2 {
+    font-size: 2rem;
+    margin: 8px 0;
+}
+
+.dashboard-stat small {
+    color: #4ade80;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.stat-box {
+    background: var(--surface-light);
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.stat-box span {
+    color: var(--text-secondary);
+}
+
+.stat-box h3 {
+    font-size: 1.7rem;
+}
+
+.progress-area p {
+    margin-bottom: 12px;
+}
+
+.progress-bar {
+    height: 10px;
+    background: #39334b;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar div {
+    height: 100%;
+    width: 75%;
+    background: var(--primary);
+    border-radius: 20px;
+}
+
+.progress-area small {
+    color: var(--text-secondary);
+}
+
+
+/* =========================
+   6. SECTION HEADINGS
+========================= */
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 55px;
+}
+
+.section-heading span {
+    color: var(--accent);
+    font-size: var(--text-small);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: var(--heading-medium);
+    margin: 15px 0;
+}
+
+.section-heading p {
+    color: var(--text-secondary);
+}
+
+
+/* =========================
+   7. FEATURES
+========================= */
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    background: var(--surface);
+    padding: 30px;
+    border: 1px solid #29243b;
+    border-radius: var(--radius);
+
+    transition: var(--transition);
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary);
+}
+
+.feature-icon {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: var(--text-secondary);
+    font-size: var(--text-small);
+}
+
+
+/* =========================
+   8. PRICING
+========================= */
+
+.pricing {
+    background: #11101d;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.price-card {
+    position: relative;
+    background: var(--surface);
+    padding: 35px 25px;
+    border-radius: var(--radius);
+    border: 1px solid #302a43;
+    transition: var(--transition);
+}
+
+.price-card:hover {
+    transform: translateY(-8px);
+}
+
+.price-card h3 {
+    font-size: 1.4rem;
+}
+
+.price-card > p {
+    color: var(--text-secondary);
+    margin: 12px 0 25px;
+}
+
+.price-card h2 {
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+}
+
+.price-card h2 small {
+    font-size: var(--text-small);
+    color: var(--text-secondary);
+}
+
+.price-card ul li {
+    padding: 10px 0;
+    color: var(--text-secondary);
+}
+
+.price-btn {
+    display: block;
+    text-align: center;
+    border: 1px solid var(--primary);
+    padding: 12px;
+    margin-top: 25px;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.price-btn:hover,
+.featured-btn {
+    background: var(--primary);
+}
+
+.featured-btn:hover {
+    background: var(--primary-dark);
+}
+
+.popular {
+    border: 2px solid var(--primary);
+}
+
+.popular-tag {
+    position: absolute;
+    top: -14px;
+    right: 20px;
+    background: var(--primary);
+    padding: 5px 12px;
+    font-size: 0.7rem;
+    border-radius: 20px;
+}
+
+
+/* =========================
+   9. TESTIMONIALS
+========================= */
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.testimonial-card {
+    background: var(--surface);
+    padding: 30px;
+    border-radius: var(--radius);
+    border: 1px solid #29243b;
+    transition: var(--transition);
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+}
+
+.stars {
+    color: #fbbf24;
+    margin-bottom: 20px;
+}
+
+.testimonial-card p {
+    color: var(--text-secondary);
+    margin-bottom: 25px;
+}
+
+.testimonial-card h4 {
+    margin-bottom: 5px;
+}
+
+.testimonial-card small {
+    color: var(--text-secondary);
+}
+
+
+/* =========================
+   10. CTA
+========================= */
+
+.cta {
+    padding: 90px 20px;
+    text-align: center;
+
+    background: linear-gradient(
+        120deg,
+        #4f35cf,
+        #7959fa
+    );
+}
+
+.cta h2 {
+    font-size: var(--heading-medium);
+    margin-bottom: 15px;
+}
+
+.cta p {
+    margin-bottom: 30px;
+}
+
+.cta-button {
+    display: inline-block;
+    background: white;
+    color: #5639df;
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: var(--transition);
+}
+
+.cta-button:hover {
+    transform: translateY(-4px);
+}
+
+
+/* =========================
+   11. FOOTER
+========================= */
+
+.footer {
+    background: #090812;
+    padding: 60px 0 20px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    padding-bottom: 40px;
+}
+
+.footer-content p {
+    color: var(--text-secondary);
+    margin-top: 15px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    align-items: center;
+}
+
+.footer-links a {
+    color: var(--text-secondary);
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: var(--primary);
+}
+
+.copyright {
+    border-top: 1px solid #29243b;
+    text-align: center;
+    padding-top: 20px;
+    color: var(--text-secondary);
+    font-size: var(--text-small);
+}
+
+
+/* =========================
+   12. TABLET RESPONSIVENESS
+========================= */
+
+@media (max-width: 900px) {
+
+    .hero-content {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-text {
+        text-align: center;
+    }
+
+    .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .testimonial-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =========================
+   13. MOBILE RESPONSIVENESS
+========================= */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 90%;
+    }
+
+    .section-padding {
+        padding: 70px 0;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        padding: 15px 0;
+        justify-content: center;
+    }
+
+    .logo {
+        font-size: 1.4rem;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links a {
+        font-size: 0.85rem;
+    }
+
+    .nav-button {
+        padding: 9px 14px;
+        font-size: 0.85rem;
+    }
+
+    .hero {
+        padding: 70px 0;
+    }
+
+    .hero-text h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons a {
+        text-align: center;
+    }
+
+    .hero-card {
+        padding: 12px;
+    }
+
+    .dashboard {
+        padding: 15px;
+    }
+
+    .dashboard-top h3 {
+        font-size: 0.95rem;
+    }
+
+    .dashboard-stat h2 {
+        font-size: 1.6rem;
+    }
+
+    .section-heading h2 {
+        font-size: 1.9rem;
+    }
+
+    .features-grid,
+    .pricing-grid,
+    .testimonial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-links {
+        justify-content: center;
+    }
+
+    .cta h2 {
+        font-size: 1.9rem;
+    }
+
+}
+
+
+/* =========================
+   14. SMALL MOBILE SCREENS
+========================= */
+
+@media (max-width: 360px) {
+
+    .hero-text h1 {
+        font-size: 2rem;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 0.75rem;
+    }
+
+    .dashboard {
+        padding: 12px;
+    }
+
+    .feature-card,
+    .price-card,
+    .testimonial-card {
+        padding: 22px;
+    }
+
+}
